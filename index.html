@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Ladder &amp; Lift</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#ECEFF1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141B20" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ECEFF1;--card:#FFFFFF;--ink:#1E2A33;--muted:#5A6873;--line:#D3DADF;--soft:#E3E8EB;
+  --red:#C3302B;--blue:#1E5CB8;--yellow:#C99500;--green:#2B7D4B;
+  --on-red:#FFFFFF;--on-blue:#FFFFFF;--on-yellow:#1E2A33;--on-green:#FFFFFF;
+  --maple:#C09155;--maple-soft:#EEDFC4;--steady:#DDBE8E;--push:#E8A7A2;
+  --btn-ink:#FFFFFF;--focus:#1E5CB8;--nav-h:62px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#141B20;--card:#1C252C;--ink:#E5EBEE;--muted:#9AA8B2;--line:#2F3B44;--soft:#25313A;
+    --red:#E2564E;--blue:#6496EA;--yellow:#E5B92F;--green:#4DB07A;
+    --on-red:#141B20;--on-blue:#141B20;--on-yellow:#141B20;--on-green:#141B20;
+    --maple:#C99C5E;--maple-soft:#3E3426;--steady:#6B5536;--push:#7C3532;
+    --btn-ink:#141B20;--focus:#8DB3F2;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#141B20;--card:#1C252C;--ink:#E5EBEE;--muted:#9AA8B2;--line:#2F3B44;--soft:#25313A;
+  --red:#E2564E;--blue:#6496EA;--yellow:#E5B92F;--green:#4DB07A;
+  --on-red:#141B20;--on-blue:#141B20;--on-yellow:#141B20;--on-green:#141B20;
+  --maple:#C99C5E;--maple-soft:#3E3426;--steady:#6B5536;--push:#7C3532;
+  --btn-ink:#141B20;--focus:#8DB3F2;
+}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;font-size:16px;line-height:1.45;font-variant-numeric:tabular-nums}
+main{max-width:640px;margin:0 auto;padding:12px 16px calc(var(--nav-h) + 120px)}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.375rem;font-stretch:125%;font-weight:800;line-height:1.1;letter-spacing:-.005em}
+h2{font-size:1.1875rem;font-stretch:112%;font-weight:760;line-height:1.2;margin-bottom:4px}
+h3{font-size:1.0625rem;font-stretch:108%;font-weight:720;line-height:1.25}
+p+p{margin-top:8px}
+.small{font-size:.875rem}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.muted{color:var(--muted)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:6px 0 2px}
+.top .sub{margin-top:4px}
+.weekbox{text-align:right;flex:none}
+.weeklabel{display:block;font-size:.8125rem;font-weight:600;color:var(--muted)}
+.weeknum{display:block;font-size:2.75rem;font-stretch:125%;font-weight:850;line-height:.95}
+.phaselabel{display:block;font-weight:700;font-stretch:110%;font-size:.9375rem}
+.store-note{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:.875rem}
+
+/* generic */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.btn{appearance:none;-webkit-appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:650;border-radius:10px;min-height:44px;padding:10px 16px;cursor:pointer;touch-action:manipulation}
+.btn.primary{background:var(--ink);color:var(--btn-ink)}
+.btn.ghost{border-color:var(--line)}
+.btn.danger{color:var(--red);border-color:var(--line)}
+.btn:disabled{opacity:.55;cursor:default}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+input[type=text],input[type=date],select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;width:100%}
+textarea{resize:vertical;min-height:60px}
+.field{display:flex;flex-direction:column;gap:4px;margin:10px 0 0}
+.field>span{font-size:.875rem;font-weight:600;color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.formgrid .span2{grid-column:1/-1}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--ink);margin:0}
+
+/* week strip + days */
+.weekstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0 0}
+.wd{border:1px solid var(--line);border-radius:8px;padding:6px 2px;text-align:center;background:var(--card)}
+.wl{display:block;font-weight:760;font-size:.9375rem}
+.wp{display:block;font-size:.6875rem;color:var(--muted)}
+.wd.today{border:2px solid var(--ink);padding:5px 1px}
+.wd.done{background:var(--ink);color:var(--btn-ink);border-color:var(--ink)}
+.wd.done .wp{color:inherit;opacity:.85}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.daybtn{appearance:none;-webkit-appearance:none;font:inherit;color:var(--ink);text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:58px;cursor:pointer}
+.daybtn.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dl{display:block;font-weight:760;font-stretch:112%}
+.dw{display:block;font-size:.8125rem;color:var(--muted)}
+.phase .ph-line{font-size:1rem}
+.draftnote{background:var(--soft)}
+
+/* ladder */
+.lad-body{display:flex;gap:22px;margin-top:14px;align-items:center}
+.ladder{position:relative;width:70px;height:212px;flex:none;transform:skewX(-7deg);margin:6px 0 6px 10px}
+.track{position:absolute;top:0;bottom:0;left:9px;right:9px;overflow:hidden;border-radius:3px;background:var(--soft)}
+.band{position:absolute;left:0;right:0}
+.band.easy{background:var(--maple-soft)}
+.band.steady{background:var(--steady)}
+.band.push{background:var(--push)}
+.climb{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--ink);opacity:.16}
+.rail{position:absolute;top:-8px;bottom:-8px;width:9px;border-radius:5px;background:var(--ink)}
+.rail.l{left:0}.rail.r{right:0}
+.rung{position:absolute;left:9px;right:9px;height:6px;border-radius:3px;background:var(--maple);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.rung.climbed{background:var(--ink);box-shadow:none}
+.marker{position:absolute;left:-7px;right:-7px;height:3px;border-radius:2px;background:var(--red);bottom:-1.5px}
+.lad-info{flex:1;min-width:0}
+.seg-name{font-size:1.375rem;font-weight:800;font-stretch:118%;line-height:1.15}
+.seg-note{margin-top:2px}
+.seg-time{margin-top:10px}
+.big{font-size:2.75rem;font-weight:850;font-stretch:125%;line-height:1}
+.seg-left{margin-top:2px}
+.seglist{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.seglist li{display:flex;gap:12px;padding:7px 0 7px 10px;border-bottom:1px solid var(--line);font-size:.9375rem;position:relative}
+.seglist .lt{flex:none;min-width:6.4em;color:var(--muted)}
+.seglist li.now{font-weight:750}
+.seglist li.now::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--red)}
+.after-ladder{margin:4px 2px 0}
+
+/* supersets */
+.ss-head{display:flex;gap:12px;align-items:center}
+.plate{width:30px;height:30px;flex:none}
+.exlist{list-style:none;padding:0;margin:12px 0 0}
+.ex{padding:9px 0;border-top:1px solid var(--line)}
+.ex-top{display:flex;align-items:baseline;gap:8px}
+.exname{font-weight:650;flex:1;min-width:0}
+.target{font-size:.875rem;color:var(--muted);white-space:nowrap}
+.last{margin-top:3px;padding-left:38px}
+.bump{margin-top:3px;padding-left:38px;color:var(--green);font-weight:680}
+.tag{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 6px;border-radius:6px;font-size:.8125rem;font-weight:760;font-stretch:110%;flex:none}
+.ss-red .tag{background:var(--red);color:var(--on-red)}
+.ss-blue .tag{background:var(--blue);color:var(--on-blue)}
+.ss-yellow .tag{background:var(--yellow);color:var(--on-yellow)}
+.ss-green .tag{background:var(--green);color:var(--on-green)}
+.cues{margin-top:6px;border-top:1px solid var(--line);padding-top:8px}
+.cues summary{cursor:pointer;font-weight:650;font-size:.9375rem;min-height:36px;display:flex;align-items:center;gap:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+.cues summary::after,.hist summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);flex:none}
+.cues[open] summary::after,.hist details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.cues p{font-size:.9375rem;margin-top:6px}
+.rounds{list-style:none;margin:6px 0 0;padding:0}
+.round{border-top:1px dashed var(--line);padding:10px 0 4px}
+.round-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rlabel{font-weight:720}
+.round.done .rlabel{color:var(--green)}
+.restbtn{min-height:40px;padding:6px 12px;font-size:.9375rem}
+.setrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto auto;align-items:center;gap:6px;margin:7px 0}
+.sname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9375rem}
+input.num{width:68px;text-align:right;padding:8px;font-weight:650;font-size:17px;min-height:44px}
+input.num.r{width:60px}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8;font-weight:450}
+input.num::placeholder{font-size:13px}
+.unit{font-size:.8125rem;color:var(--muted)}
+
+/* run + progress + plan */
+dl.runs{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:12px 0 0}
+dl.runs dt{font-weight:760}
+dl.runs dd{margin:0}
+.capline{margin-top:6px}
+.capnum{font-size:2.75rem;font-stretch:125%;font-weight:850;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.statnum{font-size:2rem;font-stretch:125%;font-weight:850;line-height:1}
+.chart{margin-top:12px}
+.chart svg{display:block;width:100%;height:auto}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .ln{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart .pt{fill:var(--blue)}
+.chart .ax{fill:var(--muted);font-size:11px;font-family:inherit}
+.hist{list-style:none;margin:8px 0 0;padding:0}
+.hist>li{border-top:1px solid var(--line);padding:4px 0}
+.hist summary{cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;padding:8px 0;align-items:baseline;list-style:none}
+.hist summary::after{grid-column:3;grid-row:1;align-self:center}
+.hist .hdate{font-weight:720;white-space:nowrap}
+.hist .hmeta{grid-column:2}
+.hex{list-style:none;margin:0 0 8px;padding:0}
+.hex li{padding:3px 0;font-size:.9375rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.9375rem;margin-top:8px}
+.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl thead th{font-size:.8125rem;color:var(--muted);font-weight:650}
+.tbl tr.now{background:var(--soft)}
+.tbl tr.now td,.tbl tr.now th{font-weight:720}
+.steps{margin:8px 0 10px;padding-left:22px}
+.steps li{margin:4px 0}
+.why{list-style:none;padding:0;margin:4px 0 0}
+.why li{padding:10px 0;border-top:1px solid var(--line)}
+.why li:first-child{border-top:0}
+.src{display:block;font-size:.8125rem;color:var(--muted);margin-top:3px}
+
+/* nav, rest bar, toast */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs a{display:flex;align-items:center;justify-content:center;height:var(--nav-h);text-decoration:none;color:var(--muted);font-weight:650;font-stretch:108%;position:relative}
+.tabs a.on{color:var(--ink)}
+.tabs a.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--ink)}
+.restbar{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 10px);max-width:616px;margin:0 auto;background:var(--ink);color:var(--btn-ink);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:8px}
+.restbar.go{background:var(--green);color:var(--on-green)}
+.rest-label{font-weight:650}
+.rest-time{font-size:1.875rem;font-stretch:125%;font-weight:850;min-width:3.4ch;margin-right:auto;line-height:1}
+.rb{appearance:none;-webkit-appearance:none;background:transparent;color:inherit;border:1px solid currentColor;border-radius:10px;min-height:42px;padding:6px 10px;font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation}
+.toast{position:fixed;z-index:40;left:50%;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 86px);transform:translate(-50%,16px);max-width:calc(100% - 32px);background:var(--ink);color:var(--btn-ink);padding:10px 16px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media (max-width:380px){
+  main{padding-left:12px;padding-right:12px}
+  .card{padding:13px}
+  input.num{width:62px}
+  input.num.r{width:56px}
+  input.num::placeholder{font-size:12px}
+  .setrow{gap:5px}
+  .lad-body{gap:16px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>Ladder &amp; Lift</h1>
+      <p class="sub small muted" id="todayLine"></p>
+    </div>
+    <div class="weekbox" aria-live="polite">
+      <span class="weeklabel">Week</span>
+      <span class="weeknum" id="weekNum">1</span>
+      <span class="phaselabel" id="phaseLabel">Re-entry</span>
+    </div>
+  </header>
+  <p class="store-note" id="storeNote" hidden></p>
+
+  <section class="view" id="view-lift" aria-label="Lift">
+    <div class="weekstrip" id="weekStrip"></div>
+    <div class="days" id="dayPicker" aria-label="Choose a workout"></div>
+    <div class="card phase" id="phaseCard"></div>
+    <p class="card draftnote small" id="draftNote" hidden></p>
+    <div class="card ladder-card" id="warmCard"></div>
+    <p class="after-ladder small muted">After the ladder, do 1–2 light rounds of Superset A at about half your working weight, 8–10 easy reps.</p>
+    <div id="ssWrap"></div>
+    <div class="card">
+      <h2>Finish up</h2>
+      <label class="field"><span>Date</span><input type="date" id="liftDate"></label>
+      <label class="field"><span>Notes</span><textarea id="liftNotes" rows="2" placeholder="How it felt, any swaps you made"></textarea></label>
+      <div class="btnrow">
+        <button class="btn primary" id="saveLift" type="button">Save workout</button>
+        <button class="btn ghost" id="clearLift" type="button">Clear form</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-run" aria-label="Run" hidden>
+    <div class="card" id="runPlanCard"></div>
+    <div class="card" id="runCapCard"></div>
+    <div class="card ladder-card" id="intCard"></div>
+    <div class="card">
+      <h2>Log cardio</h2>
+      <div class="formgrid">
+        <label class="field"><span>Date</span><input type="date" id="runDate"></label>
+        <label class="field"><span>Type</span>
+          <select id="runType">
+            <option value="runwalk">Run-walk</option>
+            <option value="run">Run</option>
+            <option value="ladder">Ladder intervals</option>
+            <option value="walk">Walk</option>
+          </select>
+        </label>
+        <label class="field"><span>Minutes</span><input type="text" inputmode="decimal" id="runMin" autocomplete="off"></label>
+        <label class="field"><span>Miles, if you know</span><input type="text" inputmode="decimal" id="runMi" autocomplete="off"></label>
+        <label class="field span2"><span>Effort</span>
+          <select id="runEffort"><option>Easy</option><option>Moderate</option><option>Hard</option></select>
+        </label>
+        <label class="field span2"><span>Notes</span><input type="text" id="runNotes" autocomplete="off" placeholder="Route, how your legs felt"></label>
+      </div>
+      <div class="btnrow"><button class="btn primary" id="saveRun" type="button">Save cardio</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-progress" aria-label="Progress" hidden>
+    <div class="card">
+      <h2>Weigh-ins</h2>
+      <div id="bodyStats"></div>
+      <div class="chart" id="bodyChart"></div>
+      <div class="formgrid">
+        <label class="field span2"><span>Date</span><input type="date" id="bodyDate"></label>
+        <label class="field"><span>Weight (lb)</span><input type="text" inputmode="decimal" id="bodyW" autocomplete="off"></label>
+        <label class="field"><span>Waist (in)</span><input type="text" inputmode="decimal" id="bodyWaist" autocomplete="off"></label>
+      </div>
+      <div class="btnrow"><button class="btn primary" id="saveBody" type="button">Save weigh-in</button></div>
+      <p class="small muted" style="margin-top:12px">Weigh in first thing in the morning a few times a week and watch the trend, not single days. Measure your waist relaxed, level with your belly button.</p>
+    </div>
+    <div class="card">
+      <h2>History</h2>
+      <ul class="hist" id="historyList"></ul>
+      <div class="btnrow"><button class="btn ghost" id="moreHist" type="button" hidden>Show more</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-plan" aria-label="Plan" hidden>
+    <div class="card">
+      <h2>Your week</h2>
+      <table class="tbl">
+        <tbody>
+          <tr><th scope="row">Mon</th><td>Ladder warm-up, then Day 1</td></tr>
+          <tr><th scope="row">Tue</th><td>Run</td></tr>
+          <tr><th scope="row">Wed</th><td>Ladder warm-up, then Day 2</td></tr>
+          <tr><th scope="row">Thu</th><td>Run</td></tr>
+          <tr><th scope="row">Fri</th><td>Ladder warm-up, then Day 3</td></tr>
+          <tr><th scope="row">Sat</th><td>Run, or ladder intervals</td></tr>
+          <tr><th scope="row">Sun</th><td>Rest</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:10px">Any three non-consecutive days work for lifting. If a run and a lift land on the same day, lift first or keep them at least 3 hours apart.</p>
+    </div>
+
+    <div class="card">
+      <h2>How each lift goes</h2>
+      <ol class="steps">
+        <li>Five minutes on the Jacob’s Ladder at a moderate pace.</li>
+        <li>One or two light rounds of Superset A at about half your working weight.</li>
+        <li>Supersets A, B and C: do the first exercise, go straight to the second, then rest. Repeat for every round.</li>
+        <li>The calf and ab finisher, if you have time.</li>
+      </ol>
+      <p>Lower every rep over 2–3 seconds and use the full range of motion. Pick a weight that lands you inside the rep range with the reps in reserve your phase calls for.</p>
+      <p>When you reach the top of the rep range on every round, add the smallest jump next time (about 5 lb for upper body, 10 lb for legs) and build back up. The Lift tab flags this for you.</p>
+      <p>Joint pain, as opposed to muscle burn, means switch to the listed swap for that exercise.</p>
+    </div>
+
+    <div class="card">
+      <h2>Phases</h2>
+      <table class="tbl phases">
+        <thead><tr><th scope="col">Weeks</th><th scope="col">Phase</th><th scope="col">Rounds</th><th scope="col">Reps left in the tank</th></tr></thead>
+        <tbody>
+          <tr data-phase="reentry"><td>1–2</td><td>Re-entry</td><td>2 per superset</td><td>About 3</td></tr>
+          <tr data-phase="build"><td>3–6</td><td>Build</td><td>3</td><td>1–2</td></tr>
+          <tr data-phase="push"><td>7–10</td><td>Push</td><td>4 for A and B, 3 for C</td><td>1–2</td></tr>
+          <tr data-phase="easy"><td>11</td><td>Easy week</td><td>2</td><td>3–4</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:10px">After week 11 the cycle repeats: four Build weeks, four Push weeks, one Easy week, a little heavier each time. The finisher gets one round in Re-entry and Easy weeks and two otherwise.</p>
+    </div>
+
+    <div class="card">
+      <h2>Jacob’s Ladder</h2>
+      <p>Before lifting: 2 minutes easy, 2 minutes steady, then two 15-second brisk pushes with 30 seconds easy between them. In Re-entry and Easy weeks it’s 2 minutes easy and 3 minutes steady, with no pushes.</p>
+      <p>Keep it moderate before you lift. Hard intervals right before a session cost you reps, especially on leg exercises.</p>
+      <p>Ladder intervals (11–13 minutes) can stand in for any run: 3 minutes easy, 6–8 rounds of 20 seconds hard and 40 seconds easy, then 2 minutes easy. It’s low impact, so it’s a good swap when your shins or knees are cranky.</p>
+    </div>
+
+    <div class="card">
+      <h2>Running</h2>
+      <table class="tbl stages">
+        <thead><tr><th scope="col">Weeks</th><th scope="col">Each run</th></tr></thead>
+        <tbody>
+          <tr data-stage="1"><td>1–2</td><td>5 min brisk walk, then 10 rounds of 1 min easy jog and 1 min walk</td></tr>
+          <tr data-stage="2"><td>3–4</td><td>5 min brisk walk, then 8 rounds of 2 min jog and 1 min walk</td></tr>
+          <tr data-stage="3"><td>5–6</td><td>5 min walk, then 5 rounds of 4 min jog and 1 min walk (6 rounds on Saturday)</td></tr>
+          <tr data-stage="4"><td>7–8</td><td>5 min walk, then 20–25 min easy jog without walk breaks (up to 30 on Saturday)</td></tr>
+          <tr data-stage="5"><td>9 on</td><td>Two easy runs of 25–35 min, plus Saturday intervals: 10 min easy, 6 rounds of 1 min hard and 2 min easy, 5 min easy</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:10px">Easy means you could talk in full sentences. If you can’t, slow down or walk.</p>
+      <p>Never make one run more than 10% longer than your longest run of the past 30 days. The Run tab works this out from your log.</p>
+    </div>
+
+    <div class="card">
+      <h2>Why it’s built this way</h2>
+      <ul class="why">
+        <li><strong>Supersets.</strong> A 2025 meta-analysis of 19 studies found supersets matched regular sets for muscle growth and strength while cutting session time by about a third. Pairing opposing muscles kept reps up, while pairing the same muscle cut total work. Supersets also feel harder, which is why you start with two rounds.<span class="src">Zhang et al., Sports Medicine, 2025</span></li>
+        <li><strong>Volume and effort.</strong> The 2026 ACSM position stand, built on 137 systematic reviews, ties muscle growth to roughly 10 or more hard sets per muscle each week, with every muscle trained at least twice a week and no need to train to failure. This plan starts below that and builds up to it.<span class="src">Currier et al., Medicine &amp; Science in Sports &amp; Exercise, 2026</span></li>
+        <li><strong>Exercise choices.</strong> Seated leg curls, overhead triceps extensions and standing calf raises each grew more muscle than the lying, pushdown and seated versions, because they train the muscle at a longer length.<span class="src">Maeo et al., 2021 and 2023; Kinoshita et al., 2023</span></li>
+        <li><strong>Running alongside lifting.</strong> Across 43 studies, adding cardio didn’t reduce muscle growth or maximal strength, whether the cardio was running or cycling.<span class="src">Schumann et al., Sports Medicine, 2022</span></li>
+        <li><strong>Building runs safely.</strong> In 5,205 runners, a single run more than 10% longer than the longest of the previous 30 days raised overuse injury rates.<span class="src">Frandsen et al., British Journal of Sports Medicine, 2025</span></li>
+        <li><strong>Eating for it.</strong> Deficits of about 500 calories a day stopped lean-mass gains in a meta-analysis, so keep the deficit modest, around a pound a week.<span class="src">Murphy and Koehler, Scandinavian Journal of Medicine &amp; Science in Sports, 2022</span></li>
+        <li><strong>The ladder.</strong> In a lab comparison, laddermill climbing burned more energy than treadmill running at the same perceived effort, with lower impact forces. Hard cardio right before lifting reduces lifting performance, so the warm-up stays moderate.<span class="src">“The Metabolic and Mechanical Effects of Laddermill Graded Exercise Testing”; Journal of Strength and Conditioning Research, 2016</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Settings</h2>
+      <label class="field"><span>Week 1 starts</span><input type="date" id="startDate"></label>
+      <p class="small muted" style="margin-top:6px">Set automatically from your first saved workout. Change it if you take time off and want to restart a phase.</p>
+      <label class="check"><input type="checkbox" id="soundToggle"><span>Timer sounds</span></label>
+      <p class="small muted" id="storeMode" style="margin-top:6px"></p>
+      <div class="btnrow">
+        <button class="btn ghost" id="backupBtn" type="button">Back up my log</button>
+        <button class="btn ghost" id="restoreBtn" type="button">Restore a backup</button>
+      </div>
+      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+      <p class="small muted" id="backupNote" style="margin-top:8px"></p>
+    </div>
+  </section>
+</main>
+
+<div class="restbar" id="restBar" hidden>
+  <span class="rest-label" id="restLabel">Rest</span>
+  <span class="rest-time" id="restTime" role="timer">1:30</span>
+  <button class="rb" type="button" data-rest="-15" aria-label="15 seconds less">−15</button>
+  <button class="rb" type="button" data-rest="15" aria-label="15 seconds more">+15</button>
+  <button class="rb" type="button" data-rest="stop">Done</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs-in">
+    <a href="#lift" data-v="lift">Lift</a>
+    <a href="#run" data-v="run">Run</a>
+    <a href="#progress" data-v="progress">Progress</a>
+    <a href="#plan" data-v="plan">Plan</a>
+  </div>
+</nav>
+
+<script>
+(() => {
+'use strict';
+const STANDALONE = true;
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clone = o => JSON.parse(JSON.stringify(o == null ? {} : o));
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseYmd = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : null; };
+const todayStr = () => ymd(new Date());
+const addDays = (d, n) => { const x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; };
+const dayDiff = (a, b) => Math.round((a - b) / 864e5);
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const DOWS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const shortDate = s => { const d = parseYmd(s); return d ? `${DOWS[d.getDay()].slice(0, 3)}, ${MONTHS[d.getMonth()].slice(0, 3)}\u00A0${d.getDate()}` : String(s || ''); };
+const mondayOf = d => addDays(d, -((d.getDay() + 6) % 7));
+const firstMonday = s => { const d = parseYmd(s) || parseYmd(todayStr()); const dow = (d.getDay() + 6) % 7; return ymd(dow <= 2 ? mondayOf(d) : addDays(mondayOf(d), 7)); };
+const fmtClock = secs => { secs = Math.max(0, Math.round(secs)); return `${Math.floor(secs / 60)}:${pad(secs % 60)}`; };
+const trimNum = n => String(Math.round(n * 10) / 10);
+const num = v => parseFloat(String(v == null ? '' : v).trim().replace(',', '.'));
+const signed = (n, unit) => Math.abs(n) < 0.05 ? 'No change' : `${n > 0 ? '+' : '−'}${trimNum(Math.abs(n))} ${unit}`;
+function loadLocal(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+function saveLocal(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+/* ---------- program ---------- */
+const EX = {
+  legpress: { name: 'Leg press', short: 'Leg press', reps: [8, 12], step: 10, cue: 'Feet shoulder-width. Lower until your knees come toward your chest without your lower back lifting off the pad.', swap: 'hack squat or goblet squat' },
+  pulldown: { name: 'Lat pulldown', short: 'Pulldown', reps: [8, 12], step: 5, cue: 'Pull your elbows down toward your ribs, then let your arms go fully straight at the top.', swap: 'assisted pull-up' },
+  dbbench: { name: 'Dumbbell bench press', short: 'DB bench', reps: [8, 12], step: 5, cue: 'Lower for 2–3 seconds until the dumbbells reach chest level, then press.', swap: 'machine chest press' },
+  seatedcurl: { name: 'Seated leg curl', short: 'Leg curl', reps: [10, 15], step: 5, cue: 'Sit tall and lean slightly forward so your hamstrings start each rep stretched.', swap: 'lying leg curl' },
+  cablelateral: { name: 'Cable lateral raise', short: 'Lateral raise', reps: [12, 20], step: 5, cue: 'Raise to shoulder height leading with the elbow, then lower slowly.', swap: 'dumbbell lateral raise' },
+  ohtriceps: { name: 'Overhead cable triceps extension', short: 'OH triceps', reps: [10, 15], step: 5, cue: 'Face away from the cable with your elbows by your ears, and let your hands travel well behind your head.', swap: 'overhead dumbbell extension' },
+  calfraise: { name: 'Standing calf raise', short: 'Calf raise', reps: [10, 15], step: 10, cue: 'Pause for a second at the bottom in the deep stretch.', swap: 'calf press on the leg press' },
+  cablecrunch: { name: 'Cable crunch', short: 'Crunch', reps: [10, 15], step: 5, cue: 'Curl your ribs toward your hips and keep your hips still.', swap: 'weighted crunch' },
+  dbrdl: { name: 'Dumbbell Romanian deadlift', short: 'DB RDL', reps: [8, 10], step: 5, cue: 'Soft knees. Push your hips back until your hamstrings stretch hard, with the dumbbells close to your legs and your back flat.', swap: 'barbell Romanian deadlift' },
+  inclinedb: { name: 'Incline dumbbell press', short: 'Incline press', reps: [8, 12], step: 5, cue: 'Bench at about 30 degrees. Lower to your upper chest.', swap: 'incline machine press' },
+  csrow: { name: 'Chest-supported row', short: 'Supported row', reps: [8, 12], step: 5, cue: 'Keep your chest on the pad. Let your shoulder blades spread at the bottom, then pull.', swap: 'seated cable row' },
+  legext: { name: 'Leg extension', short: 'Leg extension', reps: [10, 15], step: 10, cue: 'Lower all the way under control and pause briefly at the top.', swap: 'split squat' },
+  inclinecurl: { name: 'Incline dumbbell curl', short: 'Incline curl', reps: [10, 15], step: 5, cue: 'Bench at 45–60 degrees so your arms hang behind your body at the bottom.', swap: 'cable curl' },
+  kneeraise: { name: 'Hanging knee raise', short: 'Knee raise', reps: [8, 15], step: 0, bw: true, cue: 'Curl your pelvis up, not just your knees, and don’t swing.', swap: 'captain’s chair knee raise' },
+  hacksquat: { name: 'Hack squat', short: 'Hack squat', reps: [8, 12], step: 10, cue: 'Feet mid-platform. Go as deep as you can control, then drive up through your whole foot.', swap: 'leg press or goblet squat' },
+  cablerow: { name: 'Seated cable row', short: 'Cable row', reps: [8, 12], step: 5, cue: 'Let the weight pull your shoulders forward at the stretch, then row to your stomach.', swap: 'machine row' },
+  machinepress: { name: 'Machine chest press', short: 'Chest press', reps: [8, 12], step: 10, cue: 'Handles at mid-chest. Lower until you feel a stretch across your chest.', swap: 'push-ups' },
+  cablecurl: { name: 'Cable curl', short: 'Cable curl', reps: [10, 15], step: 5, cue: 'Pin your elbows at your sides and straighten your arms fully at the bottom.', swap: 'EZ-bar curl' }
+};
+const DAYS = {
+  '1': { label: 'Day 1', when: 'Mon', ss: [
+    { k: 'A', color: 'red', rest: 90, ex: ['legpress', 'pulldown'] },
+    { k: 'B', color: 'blue', rest: 90, ex: ['dbbench', 'seatedcurl'] },
+    { k: 'C', color: 'yellow', rest: 60, ex: ['cablelateral', 'ohtriceps'] },
+    { k: 'D', color: 'green', rest: 45, ex: ['calfraise', 'cablecrunch'], finisher: true }] },
+  '2': { label: 'Day 2', when: 'Wed', ss: [
+    { k: 'A', color: 'red', rest: 90, ex: ['dbrdl', 'inclinedb'] },
+    { k: 'B', color: 'blue', rest: 90, ex: ['csrow', 'legext'] },
+    { k: 'C', color: 'yellow', rest: 60, ex: ['inclinecurl', 'ohtriceps'] },
+    { k: 'D', color: 'green', rest: 45, ex: ['calfraise', 'kneeraise'], finisher: true }] },
+  '3': { label: 'Day 3', when: 'Fri', ss: [
+    { k: 'A', color: 'red', rest: 90, ex: ['hacksquat', 'cablerow'] },
+    { k: 'B', color: 'blue', rest: 90, ex: ['machinepress', 'seatedcurl'] },
+    { k: 'C', color: 'yellow', rest: 60, ex: ['cablelateral', 'cablecurl'] },
+    { k: 'D', color: 'green', rest: 45, ex: ['calfraise', 'cablecrunch'], finisher: true }] }
+};
+const NEXT = { '1': '2', '2': '3', '3': '1' };
+const PHASES = {
+  reentry: { name: 'Re-entry', effort: 'Two rounds per superset. Stop every set with about 3 reps left in the tank.', time: 'About 25 minutes', sets: { A: 2, B: 2, C: 2, D: 1 } },
+  build: { name: 'Build', effort: 'Three rounds. Stop 1–2 reps short of failure, and add weight once you hit the top of the range on every round.', time: 'About 35 minutes', sets: { A: 3, B: 3, C: 3, D: 2 } },
+  push: { name: 'Push', effort: 'Four rounds of A and B, three of C. Stop 1–2 reps short; the last round of C can go to failure.', time: 'About 40–45 minutes', sets: { A: 4, B: 4, C: 3, D: 2 } },
+  easy: { name: 'Easy week', effort: 'Recovery week: two rounds, same weights or a little lighter, 3–4 reps left in the tank. Next week starts heavier.', time: 'About 25 minutes', sets: { A: 2, B: 2, C: 2, D: 1 } }
+};
+const phaseFor = w => { if (w <= 2) return 'reentry'; const c = (w - 3) % 9; return c < 4 ? 'build' : c < 8 ? 'push' : 'easy'; };
+const RUN_STAGES = [
+  { n: 1, weeks: 'weeks 1–2', name: 'Run-walk 1:1', tue: '5 min brisk walk, then 10 rounds of 1 min easy jog and 1 min walk. About 25 min.', thu: 'Same as Tuesday.', sat: 'Same as Tuesday.' },
+  { n: 2, weeks: 'weeks 3–4', name: 'Run-walk 2:1', tue: '5 min brisk walk, then 8 rounds of 2 min jog and 1 min walk. About 30 min.', thu: 'Same as Tuesday.', sat: 'Same as Tuesday.' },
+  { n: 3, weeks: 'weeks 5–6', name: 'Run-walk 4:1', tue: '5 min walk, then 5 rounds of 4 min jog and 1 min walk. About 30 min.', thu: 'Same as Tuesday.', sat: '6 rounds instead of 5. About 35 min.' },
+  { n: 4, weeks: 'weeks 7–8', name: 'Continuous easy', tue: '5 min walk, then 20–25 min easy jog without walk breaks.', thu: 'Same as Tuesday.', sat: '5 min walk, then up to 30 min easy, within your 10% limit.' },
+  { n: 5, weeks: 'week 9 on', name: 'Easy plus intervals', tue: '25–35 min easy.', thu: 'Your longest easy run of the week, within your 10% limit.', sat: '10 min easy, 6 rounds of 1 min hard and 2 min easy, then 5 min easy.' }
+];
+const autoStage = w => w <= 2 ? 1 : w <= 4 ? 2 : w <= 6 ? 3 : w <= 8 ? 4 : 5;
+const RUN_TYPES = { run: 'Run', runwalk: 'Run-walk', ladder: 'Ladder intervals', walk: 'Walk' };
+
+/* ---------- state ---------- */
+const state = { mode: 'loading', profile: {}, sessions: [], loaded: false };
+const flags = { p: false, s: false };
+const ui = { view: '', day: '1', dayChosen: false, formDirty: false, built: false, builtPhase: '', builtWithData: false, histLimit: 20, runTypeTouched: false, sound: loadLocal('ll-sound', true) !== false };
+let drafts = loadLocal('ll-drafts-v1', {});
+if (!drafts || typeof drafts !== 'object') drafts = {};
+
+function weekForDate(s) { const st = parseYmd(state.profile.startDate); const d = parseYmd(s); if (!st || !d) return 1; return Math.max(1, Math.floor(dayDiff(d, st) / 7) + 1); }
+const currentWeek = () => weekForDate(todayStr());
+const byNewest = (a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (b.createdAt || 0) - (a.createdAt || 0);
+const lifts = () => state.sessions.filter(s => s.kind === 'lift').sort(byNewest);
+const cardio = () => state.sessions.filter(s => s.kind === 'cardio').sort(byNewest);
+function nextDay() { const l = lifts()[0]; return l && NEXT[l.day] ? NEXT[l.day] : '1'; }
+function lastFor(key) {
+  for (const s of lifts()) { const e = s.exercises && s.exercises[key]; if (e && Array.isArray(e.sets) && e.sets.length) return { date: s.date, sets: e.sets }; }
+  return null;
+}
+function fmtSets(sets, bw) {
+  const ws = sets.map(x => +x.w || 0);
+  if (ws.every(w => w === ws[0])) {
+    const head = ws[0] > 0 ? `${trimNum(ws[0])} lb × ` : (bw ? 'Bodyweight × ' : '');
+    return head + sets.map(x => x.r).join(', ');
+  }
+  return sets.map(x => `${(+x.w || 0) > 0 ? trimNum(+x.w) : 'BW'} × ${x.r}`).join(', ');
+}
+function draftFor(day) { if (!drafts[day] || typeof drafts[day] !== 'object') drafts[day] = { vals: {}, auto: {}, rounds: {}, ladder: false, notes: '', date: '' }; const d = drafts[day]; d.vals = d.vals || {}; d.auto = d.auto || {}; d.rounds = d.rounds || {}; return d; }
+function draftHasData(d) { return !!d && (Object.values(d.vals || {}).some(v => String(v).trim() !== '') || !!(d.notes && d.notes.trim()) || !!d.ladder || Object.keys(d.rounds || {}).length > 0); }
+let draftT = null;
+function persistDrafts(now) { clearTimeout(draftT); if (now) { saveLocal('ll-drafts-v1', drafts); return; } draftT = setTimeout(() => saveLocal('ll-drafts-v1', drafts), 250); }
+const formDate = () => (drafts[ui.day] && drafts[ui.day].date) || todayStr();
+
+/* ---------- sound, vibration, wake lock ---------- */
+let actx = null;
+function unlockAudio() { try { if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); } if (actx && actx.state === 'suspended') actx.resume(); } catch (e) { actx = null; } }
+function beep(freq, dur, delay) {
+  if (!actx || !ui.sound) return;
+  try {
+    const t = actx.currentTime + (delay || 0); const o = actx.createOscillator(); const g = actx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.03);
+  } catch (e) { /* sound is optional */ }
+}
+function buzz(p) { try { if (ui.sound && navigator.vibrate) navigator.vibrate(p); } catch (e) { /* optional */ } }
+let wakeLock = null; const timers = [];
+const rest = { running: false, end: 0, iv: null, hideT: null };
+async function setWake() {
+  const want = timers.some(t => t.running) || rest.running;
+  try {
+    if (want && !wakeLock && 'wakeLock' in navigator && document.visibilityState === 'visible') { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
+    else if (!want && wakeLock) { const w = wakeLock; wakeLock = null; await w.release(); }
+  } catch (e) { wakeLock = null; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { setWake(); timers.forEach(t => t.tick()); if (rest.running) tickRest(); } });
+
+/* ---------- toast + notes ---------- */
+let toastT = null;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800); }
+function note(msg) { const n = $('#storeNote'); n.textContent = msg || ''; n.hidden = !msg; }
+
+/* ---------- ladder timer ---------- */
+class LadderTimer {
+  constructor(root, o) { this.root = root; this.o = o; this.running = false; this.elapsed = 0; this.t0 = 0; this.iv = null; this.idx = -1; this.done = false; this.doneFlag = false; this.load(); this.build(); this.paint(); timers.push(this); }
+  load() { this.segs = this.o.segments(); this.total = this.segs.reduce((a, s) => a + s.secs, 0); let acc = 0; this.starts = this.segs.map(s => { const st = acc; acc += s.secs; return st; }); this.sig = this.segs.map(s => s.label + s.secs).join('|'); }
+  idxAt(t) { for (let i = this.segs.length - 1; i >= 0; i--) { if (t >= this.starts[i]) return i; } return 0; }
+  build() {
+    const R = 12; let bands = '', rungs = '';
+    this.segs.forEach((s, i) => { bands += `<div class="band ${s.kind}" style="bottom:${(this.starts[i] / this.total * 100).toFixed(3)}%;height:${(s.secs / this.total * 100).toFixed(3)}%"></div>`; });
+    for (let i = 0; i < R; i++) { const f = (i + 0.5) / R; rungs += `<div class="rung" data-f="${f.toFixed(4)}" style="bottom:calc(${(f * 100).toFixed(3)}% - 3px)"></div>`; }
+    const items = this.o.summary ? this.o.summary(this.segs) : this.segs.map((s, i) => ({ from: this.starts[i], to: this.starts[i] + s.secs, label: s.label, idx: [i] }));
+    const list = items.map(it => `<li data-idx="${it.idx.join(' ')}"><span class="lt">${fmtClock(it.from)}–${fmtClock(it.to)}</span><span class="ll">${esc(it.label)}</span></li>`).join('');
+    this.root.innerHTML = `<h2>${esc(this.o.title)}</h2><p class="small muted">${esc(this.o.sub)}</p>
+      <div class="lad-body">
+        <div class="ladder" aria-hidden="true"><div class="track">${bands}<div class="climb"></div></div><div class="rail l"></div><div class="rail r"></div>${rungs}<div class="marker"></div></div>
+        <div class="lad-info">
+          <p class="seg-name"></p><p class="seg-note small muted"></p>
+          <p class="seg-time"><span class="big"></span></p><p class="seg-left small muted"></p>
+          <div class="btnrow"><button type="button" class="btn primary" data-act="go"></button><button type="button" class="btn ghost" data-act="reset">Reset</button></div>
+          ${this.o.doneToggle ? '<label class="check"><input type="checkbox" data-act="done"><span>Ladder done</span></label>' : ''}
+        </div>
+      </div>
+      <ol class="seglist">${list}</ol><p class="sr" aria-live="polite" data-say></p>`;
+    this.root.querySelector('[data-act="go"]').addEventListener('click', () => (this.running ? this.pause() : this.start()));
+    this.root.querySelector('[data-act="reset"]').addEventListener('click', () => this.reset());
+    const cb = this.root.querySelector('[data-act="done"]');
+    if (cb) { cb.checked = this.doneFlag; cb.addEventListener('change', () => { this.doneFlag = cb.checked; if (this.o.onToggle) this.o.onToggle(cb.checked); }); }
+  }
+  say(msg) { const el = this.root.querySelector('[data-say]'); if (el) el.textContent = msg; }
+  setDone(v) { this.doneFlag = !!v; const cb = this.root.querySelector('[data-act="done"]'); if (cb) cb.checked = this.doneFlag; }
+  refresh() { if (this.running || this.elapsed > 0) return; const before = this.sig; this.load(); if (this.sig !== before) { this.build(); this.paint(); } }
+  start() {
+    if (this.done) this.reset();
+    unlockAudio(); this.running = true; this.t0 = Date.now() - this.elapsed * 1000; this.idx = this.idxAt(this.elapsed);
+    clearInterval(this.iv); this.iv = setInterval(() => this.tick(), 250);
+    if (this.elapsed === 0) beep(660, 0.15);
+    setWake(); this.paint();
+  }
+  pause() { if (!this.running) return; this.elapsed = (Date.now() - this.t0) / 1000; this.running = false; clearInterval(this.iv); setWake(); this.paint(); }
+  reset() { clearInterval(this.iv); this.running = false; this.elapsed = 0; this.done = false; this.idx = -1; this.load(); this.build(); this.paint(); setWake(); }
+  tick() {
+    if (!this.running) return;
+    this.elapsed = (Date.now() - this.t0) / 1000;
+    if (this.elapsed >= this.total) {
+      this.elapsed = this.total; this.running = false; this.done = true; clearInterval(this.iv);
+      beep(880, 0.2); beep(1175, 0.35, 0.25); buzz([200, 100, 200]); setWake();
+      this.say('Done');
+      if (this.o.doneToggle) this.setDone(true);
+      if (this.o.onDone) this.o.onDone();
+      this.paint(); return;
+    }
+    const i = this.idxAt(this.elapsed);
+    if (i !== this.idx) { this.idx = i; const k = this.segs[i].kind; beep(k === 'push' ? 988 : 660, 0.16); buzz(k === 'push' ? [90, 60, 90] : 120); this.say(`${this.segs[i].label}, ${fmtClock(this.segs[i].secs)}`); }
+    this.paint();
+  }
+  paint() {
+    const q = s => this.root.querySelector(s);
+    const t = this.elapsed, frac = this.total ? Math.min(1, t / this.total) : 0;
+    const i = this.idxAt(Math.min(t, this.total - 0.001)), s = this.segs[i];
+    q('.climb').style.height = (frac * 100).toFixed(2) + '%';
+    q('.marker').style.bottom = `calc(${(frac * 100).toFixed(2)}% - 1.5px)`;
+    this.root.querySelectorAll('.rung').forEach(r => r.classList.toggle('climbed', +r.dataset.f <= frac));
+    if (this.done) { q('.seg-name').textContent = 'Done'; q('.seg-note').textContent = this.o.doneNote || ''; q('.big').textContent = '0:00'; q('.seg-left').textContent = ''; }
+    else if (!this.running && t === 0) { q('.seg-name').textContent = s.label; q('.seg-note').textContent = s.note || ''; q('.big').textContent = fmtClock(this.total); q('.seg-left').textContent = 'total'; }
+    else { const left = this.starts[i] + s.secs - t; q('.seg-name').textContent = s.label; q('.seg-note').textContent = s.note || ''; q('.big').textContent = fmtClock(Math.ceil(left)); q('.seg-left').textContent = `left in this part, ${fmtClock(Math.ceil(this.total - t))} overall`; }
+    q('[data-act="go"]').textContent = this.running ? 'Pause' : this.done ? 'Start again' : t > 0 ? 'Resume' : 'Start';
+    const active = (this.running || t > 0) && !this.done;
+    this.root.querySelectorAll('.seglist li').forEach(li => { const ids = li.dataset.idx.split(' ').map(Number); li.classList.toggle('now', active && ids.includes(i)); });
+  }
+}
+
+/* ---------- rest timer ---------- */
+const restBar = $('#restBar'), restTime = $('#restTime'), restLabel = $('#restLabel');
+function startRest(secs) {
+  unlockAudio(); clearTimeout(rest.hideT); clearInterval(rest.iv);
+  rest.end = Date.now() + secs * 1000; rest.running = true;
+  restBar.hidden = false; restBar.classList.remove('go');
+  rest.iv = setInterval(tickRest, 250); tickRest(); setWake();
+}
+function tickRest() {
+  if (!rest.running) return;
+  const left = Math.ceil((rest.end - Date.now()) / 1000);
+  if (left <= 0) {
+    clearInterval(rest.iv); rest.running = false; restLabel.textContent = 'Go'; restTime.textContent = '0:00'; restBar.classList.add('go');
+    beep(988, 0.18); beep(1319, 0.3, 0.22); buzz([150, 80, 150]); setWake();
+    rest.hideT = setTimeout(() => { restBar.hidden = true; }, 8000); return;
+  }
+  restLabel.textContent = 'Rest'; restTime.textContent = fmtClock(left);
+}
+restBar.addEventListener('click', e => {
+  const b = e.target.closest('[data-rest]'); if (!b) return;
+  const v = b.dataset.rest;
+  if (v === 'stop') { clearInterval(rest.iv); clearTimeout(rest.hideT); rest.running = false; restBar.hidden = true; setWake(); return; }
+  if (!rest.running) return;
+  rest.end = Math.max(Date.now() + 1000, rest.end + (+v) * 1000); tickRest();
+});
+
+/* ---------- storage ---------- */
+let profileRef = null, sessionsCol = null, loadTimer = null, profileChain = Promise.resolve();
+const LKEY = 'll-data-v1';
+async function withRetry(fn) { try { return await fn(); } catch (e) { if (e && e.code === 'unavailable') { await new Promise(r => setTimeout(r, 400 + Math.random() * 600)); return fn(); } throw e; } }
+function errMsg(e) {
+  const c = e && e.code;
+  if (c === 'invalid_argument' || c === 'not_granted') return 'This log can’t be saved from this view.';
+  if (c === 'quota_exceeded') return 'Your log is full. Delete old entries under Progress, then try again.';
+  if (c === 'resource_exhausted') return 'Too many saves at once. Wait a moment, then try again.';
+  if (c === 'local_full') return 'This device’s storage is full, so that wasn’t saved.';
+  return 'Couldn’t save. Check your connection and try again.';
+}
+function localWrite() { const sessions = {}; state.sessions.forEach(s => { const c = clone(s); delete c.id; sessions[s.id] = c; }); if (!saveLocal(LKEY, { profile: state.profile, sessions })) throw { code: 'local_full' }; }
+const store = {
+  async saveSession(id, doc) {
+    if (state.mode === 'cloud') return withRetry(() => sessionsCol.doc(id).set(doc));
+    state.sessions = state.sessions.filter(s => s.id !== id).concat([Object.assign({ id }, doc)]); localWrite(); afterData();
+  },
+  async deleteSession(id) {
+    if (state.mode === 'cloud') return withRetry(() => sessionsCol.doc(id).delete());
+    state.sessions = state.sessions.filter(s => s.id !== id); localWrite(); afterData();
+  },
+  saveProfile(next) {
+    if (state.mode === 'cloud') { const p = profileChain.then(() => withRetry(() => profileRef.set(next))); profileChain = p.catch(() => {}); return p; }
+    state.profile = next; try { localWrite(); } catch (e) { return Promise.reject(e); } afterData(); return Promise.resolve();
+  }
+};
+function canWrite() { if (state.mode === 'loading') { toast('Still connecting to your log. Try again in a moment.'); return false; } return true; }
+function startLocal() {
+  state.mode = 'local';
+  const data = loadLocal(LKEY, { profile: {}, sessions: {} }) || {};
+  state.profile = data.profile || {};
+  state.sessions = Object.entries(data.sessions || {}).map(([id, s]) => Object.assign({ id }, s));
+  const ok = saveLocal(LKEY, { profile: state.profile, sessions: data.sessions || {} });
+  note(ok ? (STANDALONE ? '' : 'Saving on this device only right now.') : 'Storage is blocked here, so entries won’t be kept after you close the page.');
+  flags.p = flags.s = true; afterData();
+}
+async function initStore() {
+  if (STANDALONE) return startLocal();
+  let c = null; try { c = window.claude; } catch (e) { c = null; }
+  if (!c || typeof c.use !== 'function') return startLocal();
+  let db = null, user = null, id = null;
+  try { [db, user] = await Promise.all([c.use('db'), c.use('user')]); } catch (e) { db = null; }
+  try { id = user ? await user.id() : null; } catch (e) { id = null; }
+  if (!db || !id) return startLocal();
+  try { profileRef = db.doc(`data/users/${id}/profile`); sessionsCol = profileRef.collection('sessions'); } catch (e) { return startLocal(); }
+  state.mode = 'cloud'; renderPlanDynamic();
+  loadTimer = setTimeout(() => { if (!(flags.p && flags.s)) { note('Your log can’t be reached yet. Anything you save will sync once it connects.'); if (!state.loaded) { state.loaded = true; afterData(); } } }, 10000);
+  profileRef.onSnapshot(snap => { state.profile = snap.exists ? clone(snap.data()) : {}; if (!snap.metadata.fromCache) flags.p = true; afterData(); }, dbFail);
+  sessionsCol.orderBy('createdAt', 'desc').limit(1000).onSnapshot(qs => { state.sessions = qs.docs.map(x => Object.assign({ id: x.id }, clone(x.data()))); if (!qs.metadata.fromCache) flags.s = true; afterData(); }, dbFail);
+}
+function dbFail(err) { clearTimeout(loadTimer); note(err && err.code === 'revoked' ? 'Your log isn’t available in this view right now.' : 'Your log stopped syncing. Close and reopen this page to reconnect.'); }
+function afterData() {
+  if (flags.p && flags.s) { clearTimeout(loadTimer); if (state.mode === 'cloud') note(''); state.loaded = true; }
+  if (!ui.dayChosen) { const nx = nextDay(); if (nx !== ui.day && !draftHasData(drafts[ui.day])) { ui.day = nx; ui.built = false; } }
+  const ph = phaseFor(weekForDate(formDate()));
+  if (!ui.built || ph !== ui.builtPhase || (!ui.formDirty && !ui.builtWithData && state.loaded)) buildLiftForm(); else updateLastLines();
+  renderAll();
+}
+
+/* ---------- lift view ---------- */
+const plateSVG = color => `<svg class="plate" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="var(--${color})"/><circle cx="15" cy="15" r="10.5" fill="none" stroke="var(--card)" stroke-opacity=".35" stroke-width="1.2"/><circle cx="15" cy="15" r="3.6" fill="var(--card)"/></svg>`;
+function prefillW(key, r) { const last = lastFor(key); if (!last) return ''; const s = last.sets[Math.min(r, last.sets.length - 1)]; return s && +s.w > 0 ? trimNum(+s.w) : ''; }
+function ssHTML(ss, n, d) {
+  const items = ss.ex.map(k => Object.assign({ key: k }, EX[k]));
+  const title = ss.finisher ? 'Finisher' : `Superset ${ss.k}`;
+  const sub = ss.finisher
+    ? `Optional, if you have time. ${n} round${n > 1 ? 's' : ''}, ${ss.rest} seconds rest after both.`
+    : `${n} rounds. Go straight from ${ss.k}1 to ${ss.k}2, then rest ${ss.rest} seconds.`;
+  let h = `<section class="card ss ss-${ss.color}" data-ss="${ss.k}"><div class="ss-head">${plateSVG(ss.color)}<div><h3>${title}</h3><p class="small muted">${sub}</p></div></div><ul class="exlist">`;
+  items.forEach((it, i) => { h += `<li class="ex"><div class="ex-top"><span class="tag">${ss.k}${i + 1}</span><span class="exname">${esc(it.name)}</span><span class="target">${it.reps[0]}–${it.reps[1]} reps</span></div><p class="last small muted" data-last="${it.key}"></p><p class="bump small" data-bump="${it.key}" hidden></p></li>`; });
+  h += `</ul><details class="cues"><summary>Form cues and swaps</summary>${items.map((it, i) => `<p><strong>${ss.k}${i + 1}.</strong> ${esc(it.cue)} <span class="muted">Swap: ${esc(it.swap)}.</span></p>`).join('')}</details><ol class="rounds">`;
+  for (let r = 0; r < n; r++) {
+    const rk = `${ss.k}-${r}`, done = !!d.rounds[rk];
+    h += `<li class="round${done ? ' done' : ''}"><div class="round-head"><span class="rlabel">Round ${r + 1}${done ? ' ✓' : ''}</span><button type="button" class="btn ghost restbtn" data-rest="${ss.rest}" data-round="${rk}">Rest ${fmtClock(ss.rest)}</button></div>`;
+    items.forEach((it, i) => {
+      const kw = `${ss.k}-${r}-${i}-w`, kr = `${ss.k}-${r}-${i}-r`;
+      const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+      const vw = own(d.vals, kw) ? d.vals[kw] : own(d.auto, kw) ? d.auto[kw] : prefillW(it.key, r);
+      const vr = Object.prototype.hasOwnProperty.call(d.vals, kr) ? d.vals[kr] : '';
+      h += `<div class="setrow"><span class="tag">${ss.k}${i + 1}</span><span class="sname">${esc(it.short)}</span><input class="num w" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" aria-label="${esc(it.name)}, round ${r + 1}, weight in pounds" data-k="${kw}" value="${esc(vw)}" placeholder="${it.bw ? 'BW' : ''}"><span class="unit">lb</span><input class="num r" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="next" aria-label="${esc(it.name)}, round ${r + 1}, reps" data-k="${kr}" value="${esc(vr)}" placeholder="${it.reps[0]}–${it.reps[1]}"><span class="unit">reps</span></div>`;
+    });
+    h += `</li>`;
+  }
+  return h + `</ol></section>`;
+}
+function buildLiftForm() {
+  const day = ui.day, D = DAYS[day], d = draftFor(day);
+  const date = formDate(), ph = phaseFor(weekForDate(date)), P = PHASES[ph];
+  $('#ssWrap').innerHTML = D.ss.map(ss => ssHTML(ss, P.sets[ss.k], d)).join('');
+  $('#liftDate').value = date; $('#liftNotes').value = d.notes || '';
+  ui.built = true; ui.builtPhase = ph; ui.builtWithData = state.loaded; ui.builtDay = day;
+  updateLastLines(); renderDayPicker(); renderPhaseCard(); renderDraftNote();
+  if (warmTimer) { warmTimer.setDone(!!d.ladder); warmTimer.refresh(); }
+}
+function updateLastLines() {
+  $$('#ssWrap [data-last]').forEach(el => {
+    const key = el.dataset.last, it = EX[key], last = lastFor(key);
+    el.textContent = last ? `Last time, ${shortDate(last.date)}: ${fmtSets(last.sets, it.bw)}` : (state.loaded ? 'No history yet. Start light.' : 'Loading your history…');
+    const b = $(`#ssWrap [data-bump="${key}"]`); if (!b) return;
+    const top = it.reps[1], hit = !!last && last.sets.length >= 2 && last.sets.every(x => (+x.r || 0) >= top);
+    b.hidden = !hit;
+    if (hit) b.textContent = it.bw ? `You hit ${top} on every round. Make it harder with a slower lowering or a light dumbbell between your feet.` : `You hit ${top} on every round. Add ${it.step} lb today and build back up.`;
+  });
+}
+function renderDayPicker() {
+  const nx = nextDay();
+  $('#dayPicker').innerHTML = ['1', '2', '3'].map(k => `<button type="button" class="daybtn${ui.day === k ? ' on' : ''}" data-day="${k}" aria-pressed="${ui.day === k}"><span class="dl">${DAYS[k].label}</span><span class="dw">${k === nx ? 'Up next' : DAYS[k].when}</span></button>`).join('');
+}
+function renderPhaseCard() {
+  const week = weekForDate(formDate()), ph = phaseFor(week), P = PHASES[ph];
+  $('#phaseCard').innerHTML = `<p class="ph-line"><strong>${P.name}, week ${week}.</strong> ${esc(P.effort)}</p><p class="small muted" style="margin-top:6px">${P.time} of lifting, plus the 5-minute ladder.${state.profile.startDate ? '' : ' Week 1 starts with your first saved workout.'}</p>`;
+}
+function renderDraftNote() {
+  const d = drafts[ui.day], el = $('#draftNote');
+  if (draftHasData(d) && d.touched) { const td = ymd(new Date(d.touched)); if (td !== todayStr()) { el.hidden = false; el.textContent = `You have unsaved entries from ${shortDate(td)}. Save them with the right date at the bottom, or clear the form.`; return; } }
+  el.hidden = true;
+}
+function renderWeekStrip() {
+  const mon = mondayOf(parseYmd(todayStr())), plan = ['Lift', 'Run', 'Lift', 'Run', 'Lift', 'Run', 'Rest'], L = 'MTWTFSS', today = todayStr();
+  let h = '';
+  for (let i = 0; i < 7; i++) {
+    const ds = ymd(addDays(mon, i));
+    const lift = state.sessions.some(s => s.kind === 'lift' && s.date === ds), run = state.sessions.some(s => s.kind === 'cardio' && s.date === ds);
+    const label = lift ? 'Lift' : run ? 'Run' : plan[i];
+    h += `<div class="wd${ds === today ? ' today' : ''}${lift || run ? ' done' : ''}" aria-label="${DOWS[(i + 1) % 7]}: ${label}${lift || run ? ', logged' : ', planned'}"><span class="wl">${L[i]}</span><span class="wp">${label}</span></div>`;
+  }
+  $('#weekStrip').innerHTML = h;
+}
+function setLadderDone(v) { const d = draftFor(ui.day); d.ladder = !!v; d.touched = Date.now(); persistDrafts(); if (warmTimer) warmTimer.setDone(!!v); }
+
+$('#dayPicker').addEventListener('click', e => {
+  const b = e.target.closest('[data-day]'); if (!b) return;
+  ui.day = b.dataset.day; ui.dayChosen = true; ui.formDirty = draftHasData(drafts[ui.day]); buildLiftForm();
+});
+$('#ssWrap').addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.k; if (!k) return;
+  const d = draftFor(ui.day); d.vals[k] = e.target.value; d.touched = Date.now(); ui.formDirty = true; ui.dayChosen = true;
+  const m = /^([A-D])-(\d+)-(\d+)-w$/.exec(k);
+  if (m) {
+    $$('#ssWrap input.w').forEach(inp => {
+      const mm = /^([A-D])-(\d+)-(\d+)-w$/.exec(inp.dataset.k || '');
+      if (mm && mm[1] === m[1] && mm[3] === m[3] && +mm[2] > +m[2] && !Object.prototype.hasOwnProperty.call(d.vals, inp.dataset.k)) { inp.value = e.target.value; d.auto[inp.dataset.k] = e.target.value; }
+    });
+  }
+  persistDrafts();
+});
+$('#ssWrap').addEventListener('click', e => {
+  const b = e.target.closest('.restbtn'); if (!b) return;
+  const d = draftFor(ui.day); d.rounds[b.dataset.round] = true; d.touched = Date.now(); ui.dayChosen = true; persistDrafts();
+  const li = b.closest('.round'); li.classList.add('done'); const lab = li.querySelector('.rlabel'); if (lab && !/✓/.test(lab.textContent)) lab.textContent += ' ✓';
+  startRest(+b.dataset.rest);
+});
+$('#liftDate').addEventListener('change', e => {
+  const d = draftFor(ui.day); d.date = e.target.value; d.touched = Date.now(); persistDrafts();
+  if (phaseFor(weekForDate(formDate())) !== ui.builtPhase) buildLiftForm(); else { renderPhaseCard(); renderDraftNote(); }
+});
+$('#liftNotes').addEventListener('input', e => { const d = draftFor(ui.day); d.notes = e.target.value; d.touched = Date.now(); ui.formDirty = true; persistDrafts(); });
+$('#clearLift').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to clear'; setTimeout(() => { if (b.dataset.armed === '1') { b.dataset.armed = ''; b.textContent = 'Clear form'; } }, 3000); return; }
+  b.dataset.armed = ''; b.textContent = 'Clear form';
+  delete drafts[ui.day]; persistDrafts(true); ui.formDirty = false; warmTimer.reset(); buildLiftForm(); renderAll(); toast('Form cleared');
+});
+$('#saveLift').addEventListener('click', async e => {
+  if (!canWrite()) return;
+  const btn = e.currentTarget, day = ui.day, D = DAYS[day], d = draftFor(day);
+  const date = $('#liftDate').value || todayStr();
+  const exercises = {}; let count = 0;
+  D.ss.forEach(ss => {
+    const n = $$(`#ssWrap .ss[data-ss="${ss.k}"] .round`).length;
+    ss.ex.forEach((key, i) => {
+      const sets = []; let prevW = null;
+      for (let r = 0; r < n; r++) {
+        const wEl = $(`#ssWrap [data-k="${ss.k}-${r}-${i}-w"]`), rEl = $(`#ssWrap [data-k="${ss.k}-${r}-${i}-r"]`);
+        let w = num(wEl ? wEl.value : '');
+        if (!isFinite(w) || w < 0) w = prevW != null ? prevW : 0; else prevW = w;
+        const reps = parseInt(String(rEl ? rEl.value : '').trim(), 10);
+        if (!(reps > 0)) continue;
+        sets.push({ w: Math.round(w * 10) / 10, r: Math.min(reps, 200) });
+      }
+      if (sets.length) { exercises[key] = { name: EX[key].name, ss: ss.k, sets }; count += sets.length; }
+    });
+  });
+  if (!count) { toast('Enter reps for at least one set, then save.'); return; }
+  const week = weekForDate(date), doc = { kind: 'lift', v: 1, day, date, week, phase: phaseFor(week), ladder: !!d.ladder, exercises, notes: ($('#liftNotes').value || '').trim().slice(0, 1000), createdAt: Date.now() };
+  const id = `lift-${date}-${Date.now().toString(36)}`;
+  btn.disabled = true; btn.textContent = 'Saving…';
+  const slow = setTimeout(() => toast('Still saving. Keep this page open.'), 8000);
+  try {
+    await store.saveSession(id, doc);
+    if (!state.profile.startDate) await store.saveProfile(Object.assign(clone(state.profile), { startDate: firstMonday(date) }));
+    delete drafts[day]; persistDrafts(true);
+    ui.formDirty = false; ui.dayChosen = false; ui.day = NEXT[day]; warmTimer.reset();
+    buildLiftForm(); renderAll();
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    toast('Workout saved');
+  } catch (err) { toast(errMsg(err)); }
+  finally { clearTimeout(slow); btn.disabled = false; btn.textContent = 'Save workout'; }
+});
+
+/* ---------- run view ---------- */
+function stageNow() { const sel = state.profile.runStage || 'auto'; return sel === 'auto' ? autoStage(currentWeek()) : Math.min(5, Math.max(1, parseInt(sel, 10) || 1)); }
+function renderRunPlan() {
+  const sel = state.profile.runStage || 'auto', n = stageNow(), S = RUN_STAGES[n - 1];
+  const card = $('#runPlanCard');
+  if (card.contains(document.activeElement) && document.activeElement.id === 'stageSel') return;
+  card.innerHTML = `<h2>This week’s runs</h2><p class="small muted">Stage ${n} of 5, ${esc(S.name)}${sel === 'auto' ? `, for ${S.weeks}` : ''}. Easy means you could talk in full sentences.</p>
+    <dl class="runs"><dt>Tue</dt><dd>${esc(S.tue)}</dd><dt>Thu</dt><dd>${esc(S.thu)}</dd><dt>Sat</dt><dd>${esc(S.sat)}</dd></dl>
+    <label class="field"><span>Stage</span><select id="stageSel"><option value="auto">Automatic, by week</option>${RUN_STAGES.map(s => `<option value="${s.n}">Stage ${s.n}: ${esc(s.name)}</option>`).join('')}</select></label>
+    <p class="small muted" style="margin-top:6px">Already running 20 minutes or more comfortably? Pick the stage that feels easy.</p>`;
+  const ss = $('#stageSel'); ss.value = String(sel);
+  ss.addEventListener('change', () => { if (!canWrite()) { ss.value = String(state.profile.runStage || 'auto'); return; } store.saveProfile(Object.assign(clone(state.profile), { runStage: ss.value })).catch(err => toast(errMsg(err))); });
+  if (!ui.runTypeTouched) $('#runType').value = n <= 3 ? 'runwalk' : 'run';
+}
+function renderRunCap() {
+  const cutoff = ymd(addDays(parseYmd(todayStr()), -30));
+  const runs = cardio().filter(s => (s.type === 'run' || s.type === 'runwalk') && s.date >= cutoff);
+  const maxMi = Math.max(0, ...runs.map(s => +s.miles || 0)), maxMin = Math.max(0, ...runs.map(s => +s.minutes || 0));
+  let h = '<h2>Your 10% limit</h2>';
+  if (maxMi > 0) h += `<p class="capline"><span class="capnum">${(Math.floor(maxMi * 11) / 10).toFixed(1)}</span> <span class="muted">miles</span></p><p class="small muted" style="margin-top:6px">Your longest run in the last 30 days was ${maxMi.toFixed(1)} miles. Keep any single run at or under this.</p>`;
+  else if (maxMin > 0) h += `<p class="capline"><span class="capnum">${Math.floor(maxMin * 1.1)}</span> <span class="muted">minutes</span></p><p class="small muted" style="margin-top:6px">Your longest run in the last 30 days was ${Math.round(maxMin)} minutes. Log miles too for a sharper number.</p>`;
+  else h += `<p class="small muted">Log your runs and this shows the longest your next run should be: no more than 10% beyond your longest run of the past 30 days.</p>`;
+  $('#runCapCard').innerHTML = h;
+}
+$('#runType').addEventListener('change', () => { ui.runTypeTouched = true; });
+$('#saveRun').addEventListener('click', async e => {
+  if (!canWrite()) return;
+  const btn = e.currentTarget, date = $('#runDate').value || todayStr(), type = $('#runType').value;
+  const minutes = num($('#runMin').value), miles = num($('#runMi').value);
+  if (!(minutes > 0) && !(miles > 0)) { toast('Enter minutes or miles, then save.'); return; }
+  const doc = { kind: 'cardio', v: 1, date, type, minutes: minutes > 0 ? Math.round(minutes * 10) / 10 : null, miles: miles > 0 ? Math.round(miles * 100) / 100 : null, effort: $('#runEffort').value, notes: ($('#runNotes').value || '').trim().slice(0, 500), createdAt: Date.now() };
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    await store.saveSession(`cardio-${date}-${Date.now().toString(36)}`, doc);
+    $('#runMin').value = ''; $('#runMi').value = ''; $('#runNotes').value = ''; $('#runDate').value = todayStr(); ui.runTypeTouched = false;
+    renderRunPlan(); toast('Cardio saved');
+  } catch (err) { toast(errMsg(err)); }
+  finally { btn.disabled = false; btn.textContent = 'Save cardio'; }
+});
+
+/* ---------- progress view ---------- */
+function chartSVG(pts) {
+  pts = pts.slice(-60);
+  const W = 320, H = 130, px = 30, py = 14, vals = pts.map(p => p.weight);
+  let lo = Math.floor(Math.min(...vals) - 0.5), hi = Math.ceil(Math.max(...vals) + 0.5); if (hi - lo < 2) hi = lo + 2;
+  const x = i => px + (pts.length === 1 ? 0 : i * (W - px - 8) / (pts.length - 1));
+  const y = v => py + (hi - v) * (H - 2 * py) / (hi - lo);
+  const line = pts.map((p, i) => `${x(i).toFixed(1)},${y(p.weight).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight trend, ${esc(trimNum(vals[0]))} to ${esc(trimNum(vals[vals.length - 1]))} pounds"><line class="gl" x1="${px}" y1="${py}" x2="${W - 8}" y2="${py}"/><line class="gl" x1="${px}" y1="${H - py}" x2="${W - 8}" y2="${H - py}"/><text class="ax" x="0" y="${py + 4}">${hi}</text><text class="ax" x="0" y="${H - py + 4}">${lo}</text><polyline class="ln" points="${line}"/>${pts.map((p, i) => `<circle class="pt" cx="${x(i).toFixed(1)}" cy="${y(p.weight).toFixed(1)}" r="2.8"/>`).join('')}</svg>`;
+}
+function renderBody() {
+  const all = (Array.isArray(state.profile.body) ? state.profile.body : []).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const ws = all.filter(e => +e.weight > 0), wa = all.filter(e => +e.waist > 0);
+  let h = '';
+  if (!all.length) h = '<p class="small muted">No weigh-ins yet. Your first one sets the starting point.</p>';
+  else {
+    h = '<div class="stats">';
+    if (ws.length) { const l = ws[ws.length - 1], f = ws[0]; h += `<div><span class="statnum">${trimNum(+l.weight)}</span> <span class="small muted">lb</span><p class="small muted">${ws.length > 1 ? `${signed(l.weight - f.weight, 'lb')} since ${shortDate(f.date)}` : `Logged ${shortDate(l.date)}`}</p></div>`; }
+    if (wa.length) { const l = wa[wa.length - 1], f = wa[0]; h += `<div><span class="statnum">${trimNum(+l.waist)}</span> <span class="small muted">in waist</span><p class="small muted">${wa.length > 1 ? `${signed(l.waist - f.waist, 'in')} since ${shortDate(f.date)}` : `Logged ${shortDate(l.date)}`}</p></div>`; }
+    h += '</div>';
+  }
+  $('#bodyStats').innerHTML = h;
+  $('#bodyChart').innerHTML = ws.length >= 2 ? chartSVG(ws) : '';
+}
+function renderHistory() {
+  const all = state.sessions.slice().sort(byNewest), ul = $('#historyList');
+  if (!all.length) { ul.innerHTML = `<li class="small muted" style="padding:8px 0">${state.loaded ? 'Nothing logged yet. Saved workouts and cardio show up here.' : 'Loading your history…'}</li>`; $('#moreHist').hidden = true; return; }
+  ul.innerHTML = all.slice(0, ui.histLimit).map(s => {
+    const del = `<div class="btnrow"><button type="button" class="btn danger" data-del="${esc(s.id)}">Delete</button></div>`;
+    const notes = s.notes ? `<p class="small" style="margin:4px 0">${esc(s.notes)}</p>` : '';
+    if (s.kind === 'lift') {
+      const exs = Object.entries(s.exercises || {});
+      const meta = [s.week ? `Week ${s.week}` : '', (PHASES[s.phase] || {}).name || '', s.ladder ? 'ladder done' : ''].filter(Boolean).join(', ');
+      return `<li><details><summary><span class="hdate">${esc(shortDate(s.date))}</span><span class="htitle">${esc((DAYS[s.day] || { label: 'Lift' }).label)} lift</span><span class="hmeta small muted">${esc(meta)}</span></summary><ul class="hex">${exs.map(([k, e]) => `<li><strong>${esc(e.name || (EX[k] || {}).name || k)}</strong> ${esc(fmtSets(e.sets || [], (EX[k] || {}).bw))}</li>`).join('')}</ul>${notes}${del}</details></li>`;
+    }
+    const bits = [s.minutes ? `${trimNum(s.minutes)} min` : '', s.miles ? `${trimNum(s.miles)} mi` : '', s.effort || ''].filter(Boolean).join(', ');
+    return `<li><details><summary><span class="hdate">${esc(shortDate(s.date))}</span><span class="htitle">${esc(RUN_TYPES[s.type] || 'Cardio')}</span><span class="hmeta small muted">${esc(bits)}</span></summary>${notes}${del}</details></li>`;
+  }).join('');
+  $('#moreHist').hidden = all.length <= ui.histLimit;
+}
+$('#moreHist').addEventListener('click', () => { ui.histLimit += 20; renderHistory(); });
+$('#historyList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  if (!canWrite()) return;
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete'; setTimeout(() => { if (b.isConnected && b.dataset.armed === '1') { b.dataset.armed = ''; b.textContent = 'Delete'; } }, 3000); return; }
+  b.disabled = true;
+  try { await store.deleteSession(b.dataset.del); toast('Deleted'); } catch (err) { toast(errMsg(err)); b.disabled = false; }
+});
+$('#saveBody').addEventListener('click', async e => {
+  if (!canWrite()) return;
+  const btn = e.currentTarget, date = $('#bodyDate').value || todayStr(), w = num($('#bodyW').value), waist = num($('#bodyWaist').value);
+  if (!(w > 0) && !(waist > 0)) { toast('Enter your weight or waist, then save.'); return; }
+  const list = (Array.isArray(state.profile.body) ? clone(state.profile.body) : []).filter(x => x.date !== date);
+  list.push({ date, weight: w > 0 ? Math.round(w * 10) / 10 : null, waist: waist > 0 ? Math.round(waist * 10) / 10 : null });
+  list.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  btn.disabled = true;
+  try { await store.saveProfile(Object.assign(clone(state.profile), { body: list.slice(-500) })); $('#bodyW').value = ''; $('#bodyWaist').value = ''; $('#bodyDate').value = todayStr(); toast('Weigh-in saved'); }
+  catch (err) { toast(errMsg(err)); }
+  finally { btn.disabled = false; }
+});
+
+/* ---------- plan view + header ---------- */
+function renderPlanDynamic() {
+  const ph = phaseFor(currentWeek());
+  $$('.phases tr[data-phase]').forEach(tr => tr.classList.toggle('now', tr.dataset.phase === ph));
+  const n = stageNow(); $$('.stages tr[data-stage]').forEach(tr => tr.classList.toggle('now', +tr.dataset.stage === n));
+  const sd = $('#startDate'); if (document.activeElement !== sd) sd.value = state.profile.startDate || '';
+  $('#soundToggle').checked = ui.sound;
+  $('#storeMode').textContent = state.mode === 'cloud' ? 'Your log saves to your Claude account, and only you can see it.' : state.mode === 'local' ? (STANDALONE ? 'Your log is saved on this phone. Back it up now and then so you always have a copy.' : 'Saving on this device only right now.') : 'Connecting to your log…';
+  const bn = $('#backupNote'); if (bn) { const t = loadLocal('ll-last-backup', 0); bn.textContent = (t ? `Last backup ${shortDate(ymd(new Date(t)))}. ` : 'No backup yet. ') + 'Backups save as a small file in Downloads; keep a copy in Google Drive or email it to yourself.'; }
+}
+$('#startDate').addEventListener('change', e => {
+  if (!canWrite()) return;
+  const v = e.target.value, next = clone(state.profile);
+  if (v) next.startDate = v; else delete next.startDate;
+  store.saveProfile(next).then(() => toast(v ? 'Start date saved' : 'Start date cleared')).catch(err => toast(errMsg(err)));
+});
+$('#soundToggle').addEventListener('change', e => { ui.sound = e.target.checked; saveLocal('ll-sound', ui.sound); if (ui.sound) { unlockAudio(); beep(660, 0.12); } });
+function renderHeader() {
+  const w = currentWeek(), t = parseYmd(todayStr());
+  $('#weekNum').textContent = w; $('#phaseLabel').textContent = PHASES[phaseFor(w)].name;
+  const lifted = state.sessions.some(s => s.kind === 'lift' && s.date === todayStr());
+  $('#todayLine').textContent = `${DOWS[t.getDay()]}, ${MONTHS[t.getMonth()]} ${t.getDate()}. ${lifted ? 'Today’s lift is logged.' : `${DAYS[nextDay()].label} is up next.`}`;
+}
+function renderAll() {
+  renderHeader(); renderWeekStrip(); renderDayPicker(); renderPhaseCard(); renderDraftNote();
+  renderRunPlan(); renderRunCap(); renderBody(); renderHistory(); renderPlanDynamic();
+  timers.forEach(t => t.refresh());
+}
+
+/* ---------- backup and restore ---------- */
+$('#backupBtn').addEventListener('click', () => {
+  const data = loadLocal(LKEY, { profile: {}, sessions: {} }) || {};
+  const payload = { app: 'ladder-and-lift', version: 1, exportedAt: new Date().toISOString(), profile: data.profile || {}, sessions: data.sessions || {} };
+  try {
+    const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ladder-and-lift-backup-${todayStr()}.json`;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    saveLocal('ll-last-backup', Date.now()); renderPlanDynamic(); toast('Backup saved to Downloads');
+  } catch (e) { toast('Couldn’t create the backup file.'); }
+});
+$('#restoreBtn').addEventListener('click', () => $('#restoreFile').click());
+$('#restoreFile').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  let obj = null;
+  try { obj = JSON.parse(await f.text()); } catch (err) { obj = null; }
+  if (!obj || obj.app !== 'ladder-and-lift' || !obj.sessions || typeof obj.sessions !== 'object' || !obj.profile || typeof obj.profile !== 'object') { toast('That file isn’t a Ladder & Lift backup.'); return; }
+  const have = new Set(state.sessions.map(x => x.id));
+  let added = 0;
+  Object.entries(obj.sessions).forEach(([id, doc]) => { if (!have.has(id) && doc && typeof doc === 'object' && (doc.kind === 'lift' || doc.kind === 'cardio')) { state.sessions.push(Object.assign(clone(doc), { id })); added++; } });
+  const cur = clone(state.profile), bak = obj.profile;
+  if (!cur.startDate && bak.startDate) cur.startDate = bak.startDate;
+  if (!cur.runStage && bak.runStage) cur.runStage = bak.runStage;
+  const body = {}; (Array.isArray(bak.body) ? bak.body : []).forEach(x => { if (x && x.date) body[x.date] = x; }); (Array.isArray(cur.body) ? cur.body : []).forEach(x => { if (x && x.date) body[x.date] = x; });
+  cur.body = Object.values(body).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  state.profile = cur;
+  try { localWrite(); } catch (err) { toast(errMsg(err)); return; }
+  ui.built = false; afterData();
+  toast(added ? `Restored ${added} saved session${added === 1 ? '' : 's'}` : 'Nothing new in that backup');
+});
+
+/* ---------- offline app ---------- */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => { if (!p) navigator.storage.persist(); }).catch(() => {}); } catch (e) { /* optional */ }
+
+/* ---------- routing ---------- */
+const VIEWS = ['lift', 'run', 'progress', 'plan'];
+function route() {
+  const h = (location.hash || '').slice(1), v = VIEWS.includes(h) ? h : 'lift';
+  VIEWS.forEach(x => { $('#view-' + x).hidden = x !== v; });
+  $$('nav.tabs a').forEach(a => { const on = a.dataset.v === v; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (ui.view && ui.view !== v) window.scrollTo(0, 0);
+  ui.view = v;
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- start ---------- */
+(function pickInitialDay() {
+  let best = null, t = 0;
+  ['1', '2', '3'].forEach(k => { const d = drafts[k]; if (draftHasData(d) && (d.touched || 0) >= t) { best = k; t = d.touched || 0; } });
+  if (best) { ui.day = best; ui.dayChosen = true; ui.formDirty = true; }
+})();
+const warmSegs = () => {
+  const ph = phaseFor(weekForDate(formDate()));
+  const easy = { label: 'Easy climb', secs: 120, kind: 'easy', note: 'Smooth, steady rungs. You could hold a conversation.' };
+  if (ph === 'reentry' || ph === 'easy') return [easy, { label: 'Steady', secs: 180, kind: 'steady', note: 'Pick up the pace until you can only talk in short sentences.' }];
+  return [easy,
+    { label: 'Steady', secs: 120, kind: 'steady', note: 'Pick up the pace until you can only talk in short sentences.' },
+    { label: 'Brisk push', secs: 15, kind: 'push', note: 'Quick, strong climbing.' },
+    { label: 'Easy', secs: 30, kind: 'easy', note: 'Back off and breathe.' },
+    { label: 'Brisk push', secs: 15, kind: 'push', note: 'One more quick burst, then go lift.' }];
+};
+const intRounds = () => currentWeek() <= 6 ? 6 : 8;
+const intSegs = () => {
+  const n = intRounds(), s = [{ label: 'Easy climb', secs: 180, kind: 'easy', note: 'Warm up at an easy pace.' }];
+  for (let i = 1; i <= n; i++) { s.push({ label: `Hard, ${i} of ${n}`, secs: 20, kind: 'push', note: 'Fast, powerful climbing.' }); s.push({ label: 'Easy', secs: 40, kind: 'easy', note: 'Slow right down and recover.' }); }
+  s.push({ label: 'Cool-down', secs: 120, kind: 'easy', note: 'Easy climbing to finish.' });
+  return s;
+};
+const intSummary = segs => {
+  const n = (segs.length - 2) / 2, idx = []; for (let i = 1; i <= 2 * n; i++) idx.push(i);
+  return [{ from: 0, to: 180, label: 'Easy climb', idx: [0] }, { from: 180, to: 180 + n * 60, label: `${n} rounds of 20 seconds hard, 40 seconds easy`, idx }, { from: 180 + n * 60, to: 300 + n * 60, label: 'Easy cool-down', idx: [segs.length - 1] }];
+};
+let warmTimer = null;
+warmTimer = new LadderTimer($('#warmCard'), { title: 'Jacob’s Ladder warm-up', sub: 'Five minutes before you lift. It doesn’t count toward your lifting time.', segments: warmSegs, doneToggle: true, doneNote: 'Now 1–2 light rounds of Superset A, then start your first round.', onDone: () => setLadderDone(true), onToggle: v => setLadderDone(v) });
+new LadderTimer($('#intCard'), { title: 'Jacob’s Ladder intervals', sub: 'A low-impact stand-in for any run. Save it for non-lifting days.', segments: intSegs, summary: intSummary, doneNote: 'Done. Log it below.', onDone: () => { $('#runType').value = 'ladder'; ui.runTypeTouched = true; $('#runMin').value = String(5 + intRounds()); toast('Intervals done. Save them below.'); } });
+$('#runDate').value = todayStr(); $('#bodyDate').value = todayStr();
+route();
+buildLiftForm();
+renderAll();
+initStore();
+})();
+</script>
+</body>
+</html>

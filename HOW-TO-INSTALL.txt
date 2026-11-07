@@ -1,0 +1,26 @@
+Ladder & Lift: install on your phone
+
+1. Put these files online for free with GitHub Pages:
+   - Sign in at github.com (free account).
+   - Create a new public repository, for example "ladder-lift".
+   - Choose "Add file" > "Upload files", select every file from this folder
+     (index.html, manifest.webmanifest, sw.js and the three icon PNGs),
+     then click "Commit changes".
+   - Open Settings > Pages. Under "Build and deployment", set Source to
+     "Deploy from a branch", Branch to "main" and folder to "/ (root)", then Save.
+   - After a minute or two your link appears at the top of that page:
+     https://YOUR-USERNAME.github.io/ladder-lift/
+
+2. On your phone, open that link in Chrome.
+   Tap the three-dot menu and choose "Add to home screen", then "Install"
+   (some versions say "Install app"). In Samsung Internet, tap the menu,
+   then "Add page to" > "Home screen".
+
+3. Open it once while you're online. After that it works with no signal.
+
+Your log lives on the phone. Use Plan > Settings > "Back up my log" now and
+then, and keep the file in Google Drive. "Restore a backup" brings it back.
+
+Updating later: upload the new files to the same repository and change the
+version name at the top of sw.js (ladder-lift-v1 > ladder-lift-v2). The app
+picks up the update the next time you open it with a connection.
