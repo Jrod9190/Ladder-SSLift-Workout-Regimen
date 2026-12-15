@@ -1,5 +1,5 @@
 // Ladder & Lift offline cache. Bump the version when you upload new files.
-const CACHE = 'ladder-lift-v4';
+const CACHE = 'ladder-lift-v8';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', event => {
